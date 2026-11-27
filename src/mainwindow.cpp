@@ -113,7 +113,7 @@ MainWindow::MainWindow(QWidget* parent)
         volume_->setObjectName("volumeLabel");//sets the ON of the volume info
         volumeSlider_->setObjectName("volumeSlider");//sets the ON of the volume slider
         volumeChanged(volumeSlider_->value());//sets the current value of the volume slider
-        connect(selectSong, &QPushButton::clicked, this, MainWindow::openFile);//conncets the select button with the open file function
+        connect(selectSong, &QPushButton::clicked, this, &MainWindow::openFile);//conncets the select button with the open file function
         connect(volumeSlider_, &QSlider::valueChanged, this, &MainWindow::volumeChanged);//connects the volume slider with th function that allows to change the audio output volume
         connect(playButton_, &QPushButton::clicked, this, &MainWindow::ppState);//connects the play button with the play/pause function
         connect(backButton_, &QPushButton::clicked, this, &MainWindow::backSong);
@@ -121,7 +121,7 @@ MainWindow::MainWindow(QWidget* parent)
         connect(MediaPlayer, &QMediaPlayer::positionChanged, this, &MainWindow::posChanged);//connects the state of the media player with the function that allows to change the slider position and transcurred time label
         connect(MediaPlayer, &QMediaPlayer::durationChanged, this, &MainWindow::durChanged);// 
         connect(progressBar_, &QSlider::sliderMoved, this, &MainWindow::progressMoved);
-        connect(MediaPlayer, &QMediaPlayer::playbackStateChanged, this, MainWindow::buttonText);
+        connect(MediaPlayer, &QMediaPlayer::playbackStateChanged, this, &MainWindow::buttonText);
         connect(MediaPlayer, &QMediaPlayer::metaDataChanged, this, [this](){
             QMediaMetaData meta = MediaPlayer->metaData();
 
@@ -138,7 +138,7 @@ MainWindow::MainWindow(QWidget* parent)
             }
 
         });
-        connect(MediaPlayer, &QMediaPlayer::mediaStatusChanged, this, MainWindow::songEnded);
+        connect(MediaPlayer, &QMediaPlayer::mediaStatusChanged, this, &MainWindow::songEnded);
     }
 
 
