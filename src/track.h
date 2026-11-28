@@ -7,6 +7,6 @@ struct Track {
     QString title;
     QString artist;
     QString album;
-    qint64 duration;
+    qint64 duration = 0;
 
 };
