@@ -20,3 +20,14 @@ bool MusicLibrary::addFile(const QString& filePath){
     tracks_.append(t);
     return true;
 }
+
+int MusicLibrary::addFiles(const QStringList& filePaths){
+    int added = 0;
+    for(const QString& path : filePaths){
+        if(addFile(path)){
+            ++added;
+        };
+    };
+    return added;
+}
+
