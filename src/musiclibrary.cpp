@@ -31,3 +31,19 @@ int MusicLibrary::addFiles(const QStringList& filePaths){
     return added;
 }
 
+bool MusicLibrary::contains(const QString& filePath){
+    for(const Track& t : tracks_){
+        if(t.filePath == filePath){
+            return true;
+        };
+        return false;
+    }
+}
+
+Track MusicLibrary::getTrack(int index) const{
+    if(index > 0 || index >= tracks_.size()){
+        return Track{};
+        return tracks_.at(index);
+    }; 
+}
+
