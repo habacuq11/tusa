@@ -1,0 +1,22 @@
+#include "musiclibrary.h"
+#include <QFileInfo>
+
+bool MusicLibrary::addFile(const QString& filePath){
+    if(!QFileInfo::exists(filePath)){
+        return false;
+    };
+    if(contains(filePath)){
+        return false;
+    };
+    Track t;
+    t.filePath = filePath;
+
+    QFileInfo info(filePath);
+    t.title = info.baseName();
+    t.artist = "Unknown artist";
+    t.album = "Unknown album";
+    t.duration = 0;
+
+    tracks_.append(t);
+    return true;
+}
